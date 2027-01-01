@@ -3948,7 +3948,7 @@ function passoV(J,I){const p=J.p,e=veiE(J),B=p.vei=='b',[m,h]=medP(p),R_=J.F.tri
   if(p.vy>0){let b=null;for(let i=0;i<R_.length;i++)if(cabe(R_[i],p.x,.35,.15)){const y=curva(R_[i],p.x)[0],q=curva(R_[i],x0)[0];if(y0<=q+.14&&p.y>=y&&(b==null||y<b[1]))b=[i,y]}if(b){const v=p.vy;p.tr=b[0];p.y=b[1];p.vy=0;p.ch=1;J.combo=0;ev(J,'pousaV',p.x,p.y,{v,ve:p.vei})}}}
  p.va+=((p.ch?Math.atan(curva(R_[p.tr],p.x)[1]):Math.max(-.42,Math.min(.5,p.vy*.028)))-p.va)*Math.min(1,DT*(p.ch?22:7));
  // as rodas e a mão dela quebram o que é de quebrar
- if(p.gi>.05)rodopio(J,p,m+.25,h);
+ if(p.gi>.05)rodopia(J,p,m+.25,h);
  if(J.tr){const H=J.vr;H.push([p.x,p.y,p.va]);if(H.length>90)H.shift()}
  if(fim<=.06||fim<2&&p.vv<.3){p.x=e.fim;p.ch=1;p.y=curva(R_[p.tr],p.x)[0];e.x=p.x;e.y=p.y;e.va=p.va;p.vf=2;p.vt=-.45;p.vx0=p.x;p.vy0=p.y;p.vv=0;p.vx=0;ev(J,'chegouV',p.x,p.y,{v:p.vei});return}
  const tx=Math.floor(p.x),ty=Math.floor(p.y);if(T(J,tx,ty)==12&&p.y>ty+.3||p.y>J.H+1.2)caiu(J)}
@@ -3970,7 +3970,7 @@ function voaV(J,I_,e){const p=J.p,I=p.mg>0?{...I_,j:1}:I_,[m,h]=medP(p),C=J.calm
  if(p.vy<0)for(const k of[-.4,.4])if(solV(J,p.x+k,p.y-h)){p.y=Math.floor(p.y-h)+1+h+.001;p.vy=2}
  let x=p.x+p.vv*DT;if(p.vv>0)for(const k of[.15,.8,h-.1])if(solV(J,x+m+.25,p.y-k)){if(!p.inv)ev(J,'bateuV',x+m,p.y-k);fere(J,-1);p.vv=-4.2;x=p.x;p.vy=P||k<.9?-7:k>1?4:p.vy;if(P||k<.9)p.mg=.62;break}p.x=x;
  p.va+=(Math.max(-.5,Math.min(.55,p.vy*(P?.035:.075)))-p.va)*Math.min(1,DT*(P?4:8));
- if(p.gi>.05)rodopio(J,p,m+.2,h);
+ if(p.gi>.05)rodopia(J,p,m+.2,h);
  if(J.tr){const H=J.vr;H.push([p.x,p.y,p.va]);if(H.length>90)H.shift()}
  if(fim<=.08||fim<2&&p.vv<.3){p.x=e.fim;e.x=p.x;e.y=p.y;e.va=p.va;p.vf=2;p.vt=-.35;p.vx0=p.x;p.vy0=p.y;p.vv=0;p.vx=0;p.vy=0;p.ag=0;ev(J,'chegouV',p.x,p.y,{v:p.vei})}}
 // caiu do trilho: volta um pouco antes da ponta, longe de pedra e de bicho
@@ -4041,7 +4041,7 @@ pap(J,e,p){e.q+=DT;if(e.s==1){if(e.q>2.6){e.s=0;e.q=0;ev(J,'puf',e.x,e.y-.5)}ret
 brs(J,e,p){e.q+=DT;e.d=p.x<e.x?-1:1;queda(J,e);const c=2.5,q=(e.q+(e.f||0))%c;if(q<DT&&e.ch){e.vy=-9;e.ch=0}e.arm=q>1.1&&q<1.9?1:0;for(const w of[1.35,1.8])if(q>=w&&q<w+DT){ev(J,'jogou',e.x,e.y-1);const L=Math.min(6.5,Math.abs(p.x-e.x));nasce(J,{k:'flo',x:e.x+e.d*.3,y:e.y-1,vx:e.d*(1.2+L*.62+(w>1.5?.9:0)),vy:-11.5,q:0,sai:1})}},
 flo(J,e){e.q+=DT;e.vy+=(e.am?18:27)*DT;e.x+=e.vx*DT;e.y+=e.vy*DT;if(e.q>4)e.viva=2;if(e.ce&&e.vy>0){const s=piso(J,e.x,.1,e.y-e.vy*DT-.02,e.y+.06);if(s!=null){e.viva=2;ev(J,'splat',e.x,s);return}}if(e.am)acerta(J,e)},
 // coco rolando ladeira abaixo
-coc(J,e){e.q+=DT;const v0=e.vx;if(anda(J,e,e.vx*DT,.42,.86,1)){e.viva=2;ev(J,'quebra',e.x,e.y-.3);return}queda(J,e);e.gr=(e.gr||0)+v0*DT*2.1;if(e.q>9)e.viva=2},
+coc(J,e){e.q+=DT;const v0=e.vx;if(anda(J,e,e.vx*DT,.42,.86,1)){e.viva=2;ev(J,'quebra',e.x,e.y-.3);return}queda(J,e);e.gr=(e.gr||0)+v0*DT*2.1;const w=J.F.duna?agua(J,e.x,e.y-.45):null;if(w!=null){e.viva=2;ev(J,'mergulha',e.x,w);return}if(e.q>9)e.viva=2},
 // alfaia gigante: despenca em cima de quem passa e depois sobe
 alf(J,e,p){e.q+=DT;if(e.ap>0)e.ap-=DT;if(!e.s){e.tr=Math.abs(p.x-e.x)<2.6&&p.y>e.y?1:0;if(Math.abs(p.x-e.x)<1.75&&p.y>e.y&&e.q>.3){e.s=1;e.vy=0;e.q=0}}else if(e.s==1){if(e.q<.12)return;e.vy=Math.min(e.vy+95*DT,21);const s=piso(J,e.x,.6,e.y-.02,e.y+e.vy*DT+.001);if(s!=null){e.y=s;e.s=2;e.q=0;ev(J,'bateuP',e.x,e.y-1)}else e.y+=e.vy*DT}else if(e.s==2){if(e.q>.8)e.s=3}else{e.y-=2.6*DT;if(e.y<=e.y0){e.y=e.y0;e.s=0;e.q=0}}},
 ond(J,e){e.q+=DT;e.x+=e.vx*DT;const s=piso(J,e.x,.1,e.y-.3,e.y+.3);if(s==null||e.q>1.9||SOL(T(J,Math.floor(e.x+Math.sign(e.vx)*.2),Math.floor(e.y-.3))))e.viva=2},
@@ -4361,14 +4361,14 @@ fase('2-1','Praia do Bixcoito','praia',204,20,[2.5,13],'supP').ag(24,13.5,48,20)
 .g(32,39,18).linha(30,33,15).b([34,16],[35,16.6]).e('con',37.5,18,{tem:'cor',n:0}).placa(33.5,18,'A concha abre e fecha.','Pega o que tem dentro!').e('pei',38.2,16,{a:2.4}).b([40,15],[41.2,14.4],[42.4,13.6])
 .duna(40,18,'UUuuu').g(48,62,13).placa(48.7,13,'A Gaivota leva','seus bixcoitos.','Pisa nela!').e('pom',53.5,8.6,{a:3.4}).linha(50,53,12).e('caz',52.4,13).e('gco',59.8,13,{d:-1,t:2.8,v:3.9})
 .r(61,62,13,13,0).duna(61,13,'d').duna(63,17,'D').g(64,75,18).duna(76,18,'UUuuu').r(52,61,15,16,0).falsa(62,62,15,16).seg(62.5,17).e('bau',52.8,17,{n:7}).linha(55,59,16)
-.p(63,69,11).linha(64,68,10).lata(66,7,'bol').placa(67.6,11,'O sopro de bolha prende','o bicho. Encosta nele','para estourar!').e('psa',71.6,14.2,{f:.4}).p(73,79,11).e('psa',80.4,14.2,{f:1.6,v:13}).p(75,77,8).cor(1,76.5,7.7).e('car',77.5,11).e('pei',72,16.6,{a:4}).linha(70,73,17)
+.p(64,69,11).linha(64,68,10).lata(66,7,'bol').placa(67.6,11,'O sopro de bolha prende','o bicho. Encosta nele','para estourar!').e('psa',71.6,14.2,{f:.4}).p(73,79,11).e('psa',80.4,14.2,{f:1.6,v:13}).p(75,77,8).cor(1,76.5,7.7).e('car',77.5,11).e('pei',72,16.6,{a:4}).linha(70,73,17)
 .g(84,100,13).ban(84.9,13).lata(87,9,'bone').lata(88,9).e('car',89.4,13).e('car',91.6,13).cx(94,11,12).cx(95,12).e('cova',98,13,{tem:'b10'})
 .sobe(101,13,3).b([102,11.2],[103.5,10.4],[105,9.7]).g(107,118,10).e('caz',110.5,10).e('brs',116.5,10).linha(111,114,9)
 .desce(119,10,3).g(125,131,13).p(127,128,11).duna(132,10,'U').r(133,138,9,19).duna(139,9,'DDDDDddDD').e('tun',131.35,13,{tem:'cor',n:2}).ban(134.5,9).linha(135,137,8)
 .g(150,163,18).arco(141,146,8.6,1.1).placa(138.4,9,'Água-viva dá choque!','Passa longe, ou usa','o rodopio').e('agv',150.9,15.8,{a:1.2}).duna(152,18,'UU--DD').e('agv',159,16.3,{a:1.2,f:2}).e('con',161.4,18,{tem:'b10',f:1}).e('pei',161.4,15.2,{a:2.6}).e('psa',165,14.2,{f:.8}).linha(148,151,13.6).linha(158,160,17).b([163,16.6]).b([154.6,14.6],[157,14])
 .duna(164,18,'UUuuu').g(172,203,13).lata(174,9).lata(175,9,'gig').lata(176,9).e('caz',177.5,13).e('pom',181,8.6,{a:3.4}).e('car',184,13).linha(179,182,12).fim(194,13);
 // 2-2 ------------------------------------------------------------
-fase('2-2','Tartarugas ao Mar','mar',293,20,[2.5,12],'supP').ag(0,13.4,293,20).corr([13,13,27,20,-2.4,0],[34,13,46,20,-2.4,0],[103,13,114,20,-2.6,0],[128,13,146,20,-2.4,0]).g(0,292,19)
+fase('2-2','Tartarugas ao Mar','mar',293,20,[2.5,12],'supP').ag(0,13.4,293,20).corr([14,13,25,20,-2.4,0],[35.6,13,44,20,-2.4,0],[101,13,111.6,20,-2.6,0],[130,13,146,20,-2.4,0]).g(0,292,19)
 .g(0,8,12).duna(9,12,'dddDDDD').placa(5,12,'As tartarugas dão carona.','Pula no casco delas!').linha(7,10,11).e('pla',16,13,{ax:3.6,w:2.1,t:4.4}).e('pla',22,13,{ax:3.4,w:2.1,t:4.2,f:.5}).arco(14,18,10.6,1.4).arco(21,25,10.6,1.4)
 .duna(21,19,'UUUUUuu').g(30,31,12).duna(32,12,'dDDDDDD').e('car',30.6,12).e('pla',36.4,13,{fr:1,w:2.2}).e('pla',40,13,{fr:1,w:2.2}).e('pla',43.6,13,{fr:1,w:2.2}).placa(31,12,'A prancha afunda','com o peso. Seja rápida!').b([36,11],[39.5,10.6],[43,11]).e('psa',38.2,14.4,{f:1,v:12})
 .duna(41,19,'UUUUUUu').g(49,53,12).duna(54,12,'dDDDDDD').e('caz',50.5,12).lata(49,8,'bol').lata(50,8).e('brs',53.1,12).linha(51,53,11).e('pom',52,7.6,{a:3.2})
@@ -4630,12 +4630,14 @@ function linhasA(x0,x1){const ra=(x,y)=>SM.RAMPA(SM.T(J,x,y)),tops=x=>{const L=[
 function areiaT(g,x0,x1,T0,lin){for(const r of linhasA(x0,x1)){const a=Math.max(r.a,x0),b=Math.min(r.b,x1);if(b<=a)continue;const P=[],n=Math.max(2,Math.round((b-a)*8));for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;P.push([x,r.f(x)])}
   if(a==r.a&&r.pe)P.unshift([a,P[0][1]]);const xa=a==r.a&&r.pe?a-.07:a,xb=b==r.b&&r.pd?b+.07:b;
   // tira a quina que sobrou por cima da linha suave
-  g.save();g.globalCompositeOperation='destination-out';g.beginPath();g.moveTo(xa,P[0][1]);for(const[x,y]of P)g.lineTo(x,y);g.lineTo(xb,P.at(-1)[1]);g.lineTo(xb,r.cru(b)-.3);for(let i=P.length-1;i>=0;i--)g.lineTo(P[i][0],r.cru(P[i][0])-.3);g.lineTo(xa,r.cru(a)-.3);g.closePath();g.fill();g.restore();
+  g.save();g.globalCompositeOperation='destination-out';g.fillStyle='#000';g.beginPath();g.moveTo(xa,P[0][1]);for(const[x,y]of P)g.lineTo(x,y);g.lineTo(xb,P.at(-1)[1]);g.lineTo(xb,r.cru(b)-.05);for(let i=P.length-1;i>=0;i--)g.lineTo(P[i][0],Math.min(P[i][1],r.cru(P[i][0]))-.05);g.lineTo(xa,r.cru(a)-.05);g.closePath();g.fill();g.restore();
+  // dentro da passagem secreta, o fundo escuro continua até o chão
+  for(let x=Math.floor(a);x<b;x++){const y=r.cru(x+.5);if(!oculto(x,Math.floor(y-.5))||!achou(x,Math.floor(y-.5)))continue;g.fillStyle=T0.cav;g.fillRect(x-.01,y-.07,1.02,.16)}
   // camada de areia clarinha
   const hz=x=>.3+Math.sin(x*2.3)*.06+Math.sin(x*.9)*.04,faixa=(c,p,q,k=1)=>{g.beginPath();let n=0;for(const[x,y]of P)if(x>=p&&x<=q)n++?g.lineTo(x,y):g.moveTo(x,y);for(let i=P.length-1;i>=0;i--){const[x,y]=P[i];if(x>=p&&x<=q)g.lineTo(x,y+hz(x)*k)}if(n>1){g.closePath();g.fillStyle=c;g.fill()}};
   faixa(T0.topo[0],a,b);g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y+hz(x)):g.moveTo(x,y+hz(x)));g.strokeStyle=T0.tl;g.lineWidth=.05;g.stroke();
   // molhada perto da água, e azulada debaixo dela
-  for(const[wx0,wy,wx1]of F.ag||[])for(let i=0;i<P.length-1;i++){const[x,y]=P[i],[x2,y2]=P[i+1];if(x<wx0-1.5||x>wx1+1.5)continue;const d=y-wy,mo=.4*cl((d+.75)/.65,0,1)*cl((.55-d)/.5,0,1),az=x<wx0||x>wx1?0:.3*cl((d+.02)/.6,0,1);if(mo<.01&&az<.01)continue;const c=`rgba(${Math.round(lerp(176,74,az/(mo+az)))},${Math.round(lerp(122,150,az/(mo+az)))},${Math.round(lerp(62,196,az/(mo+az)))},${Math.max(mo,az).toFixed(3)})`;g.fillStyle=c;g.beginPath();g.moveTo(x,y);g.lineTo(x2+.004,y2);g.lineTo(x2+.004,y2+hz(x2));g.lineTo(x,y+hz(x));g.closePath();g.fill()}
+  for(const[wx0,wy,wx1]of F.ag||[]){if(wx1<a-1.5||wx0>b+1.5)continue;let tem=0;const gr=g.createLinearGradient(a,0,b,0);for(const[x,y]of P){const d=y-wy,mo=x<wx0-1.5||x>wx1+1.5?0:.4*cl((d+.75)/.65,0,1)*cl((.55-d)/.5,0,1),az=x<wx0||x>wx1?0:.3*cl((d+.02)/.6,0,1),q=Math.max(mo,az),k=q?az/(mo+az):0;if(q)tem=1;gr.addColorStop(cl((x-a)/(b-a),0,1),`rgba(${Math.round(lerp(176,74,k))},${Math.round(lerp(122,150,k))},${Math.round(lerp(62,196,k))},${q.toFixed(3)})`)}if(tem)faixa(gr,a,b)}
   for(let x=Math.ceil(a);x<b;x++)for(let q=0;q<3;q++){const u=x+hs(x,q+40);if(u>b-.1)continue;g.fillStyle=T0.tl+'99';g.beginPath();g.arc(u,r.f(u)+.13+hs(q,x)*.09,.022,0,TAU);g.fill()}
   g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y+.075):g.moveTo(x,y+.075));g.strokeStyle='#ffffff99';g.lineWidth=.05;g.stroke();
   g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=O;g.lineWidth=.08;g.stroke();
